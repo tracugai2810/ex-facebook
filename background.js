@@ -1,9 +1,6 @@
 const DEFAULT_LINK1 = "https://gemini.google.com/u/0/gem/9c58f20ba4a8";
 const DEFAULT_LINK2 = "https://claude.ai/project/019e2adc-2890-7738-9366-85a2977bf2f4";
 
-// windowId -> { url, width, height, left, top }
-const pendingPopups = new Map();
-
 // Lắng nghe tín hiệu từ content.js
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
   if (request.action === "open_ai_popup") {
@@ -37,13 +34,16 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         focused: true
       }, (win) => {
         if (win) {
-          // Lưu lại thông tin popup 2 cho popup 1 này
-          pendingPopups.set(win.id, {
-            url: link2,
-            width: width,
-            height: height,
-            left: left > 0 ? left : 0,
-            top: top > 0 ? top : 0
+          // Lưu lại thông tin popup 2 cho popup 1 này vào storage (chống chết Service Worker)
+          const key = "pendingPopup_" + win.id;
+          chrome.storage.local.set({
+            [key]: {
+              url: link2,
+              width: width,
+              height: height,
+              left: left > 0 ? left : 0,
+              top: top > 0 ? top : 0
+            }
           });
         }
       });
@@ -53,21 +53,25 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
 
 // Lắng nghe sự kiện đóng cửa sổ
 chrome.windows.onRemoved.addListener((windowId) => {
-  if (pendingPopups.has(windowId)) {
-    const nextPopup = pendingPopups.get(windowId);
-    pendingPopups.delete(windowId); // Xóa khỏi hàng đợi
-    
-    // Popup 1 vừa bị đóng -> Mở Popup 2
-    if (nextPopup && nextPopup.url) {
-      chrome.windows.create({
-        url: nextPopup.url,
-        type: "popup",
-        width: nextPopup.width,
-        height: nextPopup.height,
-        left: nextPopup.left,
-        top: nextPopup.top,
-        focused: true
-      });
+  const key = "pendingPopup_" + windowId;
+  chrome.storage.local.get(key, (result) => {
+    const nextPopup = result[key];
+    if (nextPopup) {
+      // Xóa khỏi storage để dọn rác
+      chrome.storage.local.remove(key);
+      
+      // Popup 1 vừa bị đóng -> Mở Popup 2
+      if (nextPopup.url) {
+        chrome.windows.create({
+          url: nextPopup.url,
+          type: "popup",
+          width: nextPopup.width,
+          height: nextPopup.height,
+          left: nextPopup.left,
+          top: nextPopup.top,
+          focused: true
+        });
+      }
     }
-  }
+  });
 });
