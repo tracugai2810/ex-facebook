@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Lục Hào FB Auto",
+  "version": "1.4.3",
+  "description": "Tự động scan seri tiền & lập quẻ trên Facebook Group",
+  "permissions": [
+    "clipboardWrite",
+    "clipboardRead",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.facebook.com/*",
+    "https://luc-hao-app.vercel.app/*",
+    "https://luc-hao-public.vercel.app/*",
+    "https://tu-vi-six.vercel.app/*"
+  ],
+  "options_page": "options.html",
+  "action": {
+    "default_popup": "options.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.facebook.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "*://luc-hao-app.vercel.app/*",
+        "*://luc-hao-public.vercel.app/*",
+        "*://tu-vi-six.vercel.app/*"
+      ],
+      "js": ["app_automator.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": [ "*://tu-vi-six.vercel.app/*" ],
+      "js": ["tuvi_hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN",
+      "all_frames": true
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+/* Lục Hào FB Auto v1.4.0 - Light Minimal */
+
+/* ===== TOAST ===== */
+#sa-toast {
+  position: fixed; top: 20px; right: 20px; z-index: 2147483647;
+  min-width: 220px; padding: 10px 16px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  font: 600 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  display: flex; align-items: center; gap: 8px;
+  animation: sa-slide-in 0.25s ease forwards;
+}
+#sa-toast.success { border-left: 3px solid #22c55e; }
+#sa-toast.error   { border-left: 3px solid #ef4444; }
+#sa-toast.info    { border-left: 3px solid #3b82f6; }
+@keyframes sa-slide-in {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== ACTION BAR ===== */
+.sa-action-bar {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  margin: 6px 0 2px 0 !important;
+  padding: 4px 8px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 7px !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  pointer-events: auto !important;
+  user-select: none !important;
+}
+
+/* ===== SERIAL LABEL ===== */
+.sa-serial-label {
+  color: #0f172a !important;
+  font: 700 12px 'Consolas', 'Courier New', monospace !important;
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 4px !important;
+  padding: 2px 7px !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+.sa-serial-label:hover { background: #e2e8f0 !important; }
+
+/* ===== DATETIME WRAPPER ===== */
+.sa-dt-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  background: #fff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 5px !important;
+  padding: 1px 4px !important;
+}
+
+.sa-dt-icon {
+  font-size: 11px !important;
+  line-height: 1 !important;
+  cursor: default !important;
+  flex-shrink: 0 !important;
+}
+
+/* datetime-local input — reset hoàn toàn để không bị FB override */
+.sa-dt-input {
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  color: #374151 !important;
+  font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  padding: 1px 0 !important;
+  margin: 0 !important;
+  height: auto !important;
+  width: auto !important;
+  min-width: 120px !important;
+  cursor: pointer !important;
+  box-shadow: none !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+.sa-dt-input::-webkit-calendar-picker-indicator {
+  cursor: pointer !important;
+  opacity: 0.5 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* ===== BUTTONS ===== */
+.sa-btn {
+  border: 1px solid transparent !important;
+  outline: none !important;
+  padding: 3px 10px !important;
+  border-radius: 5px !important;
+  font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  line-height: 1.4 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+.sa-btn:hover  { filter: brightness(0.92) !important; }
+.sa-btn:active { opacity: 0.8 !important; }
+
+.sa-btn-img { background: #dbeafe !important; color: #1d4ed8 !important; border-color: #bfdbfe !important; }
+.sa-btn-txt { background: #f3e8ff !important; color: #7c3aed !important; border-color: #e9d5ff !important; }
+.sa-btn-ls  { background: #fce7f3 !important; color: #be185d !important; border-color: #fbcfe8 !important; }
+
+/* ===== GENDER SELECT ===== */
+.sa-gender-select {
+  border: 1px solid #e2e8f0 !important; background: #fff !important; color: #374151 !important;
+  font: 600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  border-radius: 4px !important; padding: 1px 4px !important; height: 22px !important;
+  outline: none !important; cursor: pointer !important;
+}
+
+/* ===== CLOSE BUTTON ===== */
+.sa-btn-close {
+  background: transparent !important; color: #94a3b8 !important;
+  width: 20px !important; height: 20px !important;
+  border-radius: 50% !important; border: 1px solid #e2e8f0 !important;
+  font-size: 14px !important; cursor: pointer !important;
+  display: inline-flex !important; align-items: center !important; justify-content: center !important;
+  line-height: 1 !important; padding: 0 !important; flex-shrink: 0 !important;
+}
+.sa-btn-close:hover { background: #fee2e2 !important; color: #ef4444 !important; border-color: #fecaca !important; }
+
+/* ===== DIVIDER ===== */
+.sa-divider {
+  display: inline-block !important;
+  width: 1px !important; height: 14px !important;
+  background: #e2e8f0 !important; flex-shrink: 0 !important;
+}
+
+/* ===== SERIAL INPUT (cho bài không có seri) ===== */
+.sa-input {
+  width: 130px !important; height: 26px !important;
+  background: #fff !important; border: 1px solid #cbd5e1 !important;
+  border-radius: 5px !important; color: #0f172a !important;
+  padding: 0 8px !important;
+  font: 600 12px 'Consolas', 'Courier New', monospace !important;
+  outline: none !important; box-sizing: border-box !important;
+}
+.sa-input:focus { border-color: #3b82f6 !important; box-shadow: 0 0 0 2px rgba(59,130,246,0.12) !important; }
+
+/* ===== POPUP OVERLAY ===== */
+.sa-popup-overlay {
+  position: fixed !important; top: 0 !important; left: 0 !important;
+  width: 100% !important; height: 100% !important;
+  background: rgba(15,23,42,0.45) !important;
+  backdrop-filter: blur(4px) !important;
+  z-index: 2147483647 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+.sa-popup-overlay.sa-silent {
+  width: 1px !important; height: 1px !important;
+  opacity: 0 !important; pointer-events: none !important; left: -9999px !important;
+}
+.sa-popup-box {
+  width: 540px !important; height: 90vh !important;
+  min-height: 600px !important; max-height: 860px !important;
+  background: #fff !important; border-radius: 14px !important;
+  position: relative !important;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2) !important;
+  overflow: hidden !important; border: 1px solid #e2e8f0 !important;
+  animation: sa-pop-in 0.25s ease forwards !important;
+}
+@keyframes sa-pop-in {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.sa-popup-iframe { width: 100% !important; height: 100% !important; border: none !important; }
+.sa-popup-close {
+  position: absolute !important; top: 12px !important; right: 12px !important;
+  width: 30px !important; height: 30px !important; border-radius: 50% !important;
+  background: #f1f5f9 !important; color: #475569 !important;
+  border: 1px solid #e2e8f0 !important; font-size: 18px !important;
+  cursor: pointer !important; z-index: 10 !important;
+  display: flex !important; align-items: center !important; justify-content: center !important;
+}
+.sa-popup-close:hover { background: #fee2e2 !important; color: #ef4444 !important; }

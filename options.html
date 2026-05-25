@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Cài đặt Lục Hào FB Auto</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 15px;
+      width: 450px;
+      margin: 0;
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      padding: 10px 15px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    #status {
+      margin-top: 15px;
+      color: #28a745;
+      font-weight: bold;
+      display: none;
+    }
+    .hint {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Cài đặt Popup AI (Lá số Tử Vi)</h2>
+  
+  <div class="form-group">
+    <label for="link1">Link Popup 1 (Mở đầu tiên):</label>
+    <input type="text" id="link1" placeholder="https://gemini.google.com/..." />
+    <div class="hint">Mở ngay sau khi bấm Copy LS thành công.</div>
+  </div>
+
+  <div class="form-group">
+    <label for="link2">Link Popup 2 (Mở tiếp nối):</label>
+    <input type="text" id="link2" placeholder="https://claude.ai/..." />
+    <div class="hint">Mở ngay sau khi bạn TẮT popup 1.</div>
+  </div>
+
+  <div class="form-group" style="display: flex; gap: 15px;">
+    <div style="flex: 1;">
+      <label for="width">Chiều rộng Popup (px):</label>
+      <input type="number" id="width" placeholder="1000" />
+    </div>
+    <div style="flex: 1;">
+      <label for="height">Chiều dài Popup (px):</label>
+      <input type="number" id="height" placeholder="800" />
+    </div>
+  </div>
+
+  <button id="saveBtn">Lưu Cài Đặt</button>
+  <div id="status">Đã lưu thành công!</div>
+
+  <script src="options.js"></script>
+</body>
+</html>
